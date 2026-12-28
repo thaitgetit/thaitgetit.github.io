@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THAITGETIT — Support Open-Source Projects</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --accent-hover: #58a6ff;
+      --green: #238636;
+      --green-hover: #2ea043;
+      --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #30363d; }
+    .dot.r { background: #ff5f56; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #27c93f; }
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .header h1 {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .header p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .quote-box {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+    .quote-box strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .bubble-bar {
+      display: grid;
+      grid-template-columns: repeat(24, 1fr);
+      gap: 2px;
+      height: 8px;
+      padding: 1px;
+      border: 1px solid #484f58;
+    }
+    .bubble-bar span { background: #8b949e; }
+    .bubble-bar span:nth-child(n+7) { background: #6e7681; }
+    .bubble-bar span:nth-child(n+13) { background: #484f58; }
+    .bubble-bar span:nth-child(n+19) { background: #30363d; }
+    .networks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(47, 129, 247, 0.12);
+      border: 1px solid rgba(47, 129, 247, 0.4);
+      color: var(--accent-hover);
+    }
+    .qr-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .qr-card {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 10px;
+      display: inline-flex;
+    }
+    .qr-card img {
+      width: 190px;
+      height: 190px;
+      display: block;
+    }
+    .address-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+    }
+    .address-box {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      word-break: break-all;
+      text-align: center;
+      margin-bottom: 12px;
+      user-select: all;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--green);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--green-hover); }
+    .btn.copied { background: var(--accent); }
+    .footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer a {
+      color: var(--accent-hover);
+      text-decoration: none;
+    }
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="terminal-bar">
+      <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <span>&gt; ./sponsor.sh</span>
+    </div>
+
+    <div class="header">
+      <h1>THAITGETIT</h1>
+      <p>Support open-source E-Ink tools, KOReader plugins &amp; backend utilities</p>
+    </div>
+
+    <div class="quote-box">
+      <strong>"YOU CAN'T FALL IN LOVE WITH A SECULAR BULL TREND!"</strong>
+      <div class="bubble-bar" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="networks">
+      <span class="badge">USDC / USDT</span>
+      <span class="badge">Base (Low Fee)</span>
+      <span class="badge">Arbitrum</span>
+      <span class="badge">Polygon</span>
+      <span class="badge">Optimism</span>
+    </div>
+
+    <div class="qr-wrap">
+      <div class="qr-card">
+        <img src="https://raw.githubusercontent.com/thaitgetit/kindledashboard.koplugin/main/assets/donate-qr.png" alt="EVM Wallet QR Code" />
+      </div>
+    </div>
+
+    <div class="address-label">EVM Address (Base / Arbitrum / Polygon / Optimism):</div>
+    <div class="address-box" id="walletAddress">0x25cF2b9D989B0cAe2735F46ff5e2fE3150cF6e21</div>
+    <button class="btn" id="copyBtn" onclick="copyWallet()">Copy Address</button>
+
+    <div class="footer">
+      <a href="https://github.com/thaitgetit/kindledashboard.koplugin">&larr; E-Ink Dashboard Pro</a>
+      <a href="https://github.com/thaitgetit">@thaitgetit</a>
+    </div>
+  </div>
+
+  <script>
+    function copyWallet() {
+      const addr = document.getElementById("walletAddress").innerText.trim();
+      const btn = document.getElementById("copyBtn");
+      navigator.clipboard.writeText(addr).then(() => {
+        btn.innerText = "Copied to Clipboard!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.innerText = "Copy Address";
+          btn.classList.remove("copied");
+        }, 2500);
+      });
+    }
+  </script>
+</body>
+</html>
